@@ -1,6 +1,6 @@
 import argparse
 
-from texteditpy.cli import CLIMenu
+from texteditpy.cli import CLIMenu, build_cli_menu
 from texteditpy.io.arguments import get_arg_parser
 from texteditpy.io.file_search import get_filepath
 
@@ -13,12 +13,7 @@ def main():
     if not args.file_input:
         raise ValueError("Missing input file")
     file_path = get_filepath(args.file_input)
-    print(repr(file_path))
-    out = file_path.open("r")
-    print(out)
-    print(20 * "-")
-    print(out.readlines())
-    menu = CLIMenu()
+    menu = build_cli_menu(file_path)
     menu.run()
 
 
