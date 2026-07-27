@@ -1,6 +1,6 @@
 import argparse
 
-from texteditpy.cli import CLIMenu, build_cli_menu
+from texteditpy.cli import build_cli_menu
 from texteditpy.io.arguments import get_arg_parser
 from texteditpy.io.file_search import get_filepath
 

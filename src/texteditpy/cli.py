@@ -1,3 +1,4 @@
+import curses
 from pathlib import Path
 
 from texteditpy.io.io_wrapper import IOWrapper
@@ -12,20 +13,29 @@ class CLIMenu:
         self._wrapper = io_wrapper
 
     def run(self):
-        self.__loop()
+        curses.wrapper(self.__loop)
 
-    def __loop(self):
+    def __loop(self, stdscr: curses.window):
+        status_message = ""
         while True:
-            option = input("Select 1 option: o) Open, r) read, e) exit:\n")
+            stdscr.clear()
+            stdscr.addstr(0, 0, "Select option: [o] Open | [r] Read | [e] Exit")
+            stdscr.addstr(1, 0, "-----------------------------------------")
+            if status_message:
+                stdscr.addstr(3, 0, status_message)
+
+            stdscr.refresh()
+
+            option = stdscr.getkey()
 
             match option.lower():
                 case "o":
-                    print("opening")
+                    status_message = "Status: File Opened."
                 case "r":
                     contents = self._wrapper.read()
-                    print(contents)
+                    status_message = f"Contents: {contents}"
                 case "e":
-                    print("break")
                     break
                 case _:
-                    raise ValueError("wrong key")
+                    status_message = f"Invalid key pressed: {option}"
+
