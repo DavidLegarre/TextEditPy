@@ -1,6 +1,6 @@
 import argparse
 
-from text_edit_py.io.arguments import get_arg_parser
+from texteditpy.io.arguments import get_arg_parser
 
 
 def main():

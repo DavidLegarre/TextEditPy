@@ -15,7 +15,7 @@ dependencies = [
 ]
 
 [project.scripts]
-run-app = "text_edit_py.main:main"
+run = "texteditpy.main:main"
 
 [tool.ruff]
 line-length = 88
