@@ -1,20 +1,20 @@
 import argparse
 
-from texteditpy.cli import build_cli_menu
+from texteditpy.gui_app import GUIApp
 from texteditpy.io.arguments import get_arg_parser
-from texteditpy.io.file_search import get_filepath
+from texteditpy.logger_set import logger, setup_logger
 
 
 def main():
+    setup_logger()
     arg_parser: argparse.ArgumentParser = get_arg_parser()
     print("Hello from texteditpy!")
     args = arg_parser.parse_args()
     print(f"Args: {args}")
     if not args.file_input:
-        raise ValueError("Missing input file")
-    file_path = get_filepath(args.file_input)
-    menu = build_cli_menu(file_path)
-    menu.run()
+        logger.warning("Missing input file")
+
+    app = GUIApp()
 
 
 if __name__ == "__main__":
