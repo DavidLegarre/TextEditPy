@@ -1,4 +1,5 @@
 import argparse
+import tkinter as tk
 
 from texteditpy.gui_app import GUIApp
 from texteditpy.io.arguments import get_arg_parser
@@ -14,7 +15,9 @@ def main():
     if not args.file_input:
         logger.warning("Missing input file")
 
-    app = GUIApp()
+    root = tk.Tk()
+    app = GUIApp(root)
+    root.mainloop()
 
 
 if __name__ == "__main__":
